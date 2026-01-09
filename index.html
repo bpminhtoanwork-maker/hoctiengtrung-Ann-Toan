@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Flashcard & Tra từ - Tiếng Trung</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- pinyin-pro (dùng để chuyển Hán tự -> Pinyin trên client). Nếu CDN khác, thay đường dẫn -->
+  <script src="https://cdn.jsdelivr.net/npm/pinyin-pro/dist/pinyin-pro.min.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Học Tiếng Trung</h1>
+      <nav class="tabs">
+        <button id="tab-flash" class="active">Flashcard</button>
+        <button id="tab-search">Tìm kiếm</button>
+      </nav>
+    </header>
+
+    <section id="flash-section" class="panel">
+      <div class="controls">
+        <label for="topic-select">Chủ đề:</label>
+        <select id="topic-select">
+          <option value="travel">Du lịch</option>
+          <option value="daily">Đời sống hằng ngày</option>
+          <option value="cooking">Nấu ăn</option>
+        </select>
+        <button id="shuffle-btn" title="Trộn thứ tự">Trộn</button>
+      </div>
+
+      <div class="card-wrap">
+        <div class="card">
+          <div id="chinese" class="chinese">—</div>
+          <div id="reveal" class="reveal hidden">
+            <div class="pinyin" id="pinyin">—</div>
+            <div class="vietnamese" id="vietnamese">—</div>
+            <div class="actions">
+              <button id="play-pronounce">🔊 Phát âm</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-controls">
+        <button id="prev-btn">‹ Trước</button>
+        <button id="show-btn">Xem kết quả</button>
+        <button id="next-btn">Tiếp ›</button>
+      </div>
+      <div class="note">Mẹo: dữ liệu 200 từ/ chủ đề đã được tích hợp trong mã.</div>
+    </section>
+
+    <section id="search-section" class="panel hidden">
+      <div class="search-box">
+        <label for="query">Nhập tiếng Việt:</label>
+        <input id="query" type="text" placeholder="ví dụ: xin chào" />
+        <button id="search-btn">Tìm</button>
+      </div>
+
+      <div class="result">
+        <div class="row"><strong>Tiếng Trung:</strong> <span id="res-chinese">—</span></div>
+        <div class="row"><strong>Pinyin:</strong> <span id="res-pinyin">—</span></div>
+        <div class="row"><strong>Cách đọc:</strong> <button id="res-play">🔊 Phát âm</button></div>
+        <div id="api-note" class="small muted">Dịch bằng LibreTranslate (public). Nếu cần tốc độ/độ chính xác hơn, kết nối API khác.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
